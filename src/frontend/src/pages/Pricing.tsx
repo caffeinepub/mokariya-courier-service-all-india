@@ -321,6 +321,69 @@ export default function Pricing() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Package Size Guide */}
+        <div className="mt-16 max-w-4xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold mb-2">📦 Package Size Guide</h2>
+            <p className="text-muted-foreground">
+              Choose the right size for your shipment
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-2xl border-2 border-green-200 bg-gradient-to-br from-green-50 to-teal-50 p-6 text-center shadow-md">
+              <div className="text-4xl mb-3">🟢</div>
+              <h3 className="text-xl font-bold text-green-700 mb-1">Small</h3>
+              <p className="text-sm text-green-600 font-semibold mb-3">
+                Up to 2 kg
+              </p>
+              <div className="bg-green-100 rounded-xl p-3 mb-3 text-sm text-gray-600">
+                <p className="font-semibold">Fits in a shoebox</p>
+                <p className="text-xs mt-1">Max: 30×20×20 cm</p>
+              </div>
+              <p className="text-xs text-gray-500 mb-3">
+                📱 Phones, documents, small gifts, books, clothes
+              </p>
+              <div className="bg-green-600 text-white rounded-lg px-3 py-1.5 text-sm font-bold">
+                ₹60 – ₹200
+              </div>
+            </div>
+            <div className="rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50 p-6 text-center shadow-md">
+              <div className="text-4xl mb-3">🔵</div>
+              <h3 className="text-xl font-bold text-blue-700 mb-1">Medium</h3>
+              <p className="text-sm text-blue-600 font-semibold mb-3">
+                2 – 10 kg
+              </p>
+              <div className="bg-blue-100 rounded-xl p-3 mb-3 text-sm text-gray-600">
+                <p className="font-semibold">Fits in a suitcase</p>
+                <p className="text-xs mt-1">Max: 60×40×40 cm</p>
+              </div>
+              <p className="text-xs text-gray-500 mb-3">
+                👕 Apparel bundles, electronics, shoe boxes, grocery boxes
+              </p>
+              <div className="bg-blue-600 text-white rounded-lg px-3 py-1.5 text-sm font-bold">
+                ₹200 – ₹800
+              </div>
+            </div>
+            <div className="rounded-2xl border-2 border-orange-200 bg-gradient-to-br from-orange-50 to-red-50 p-6 text-center shadow-md">
+              <div className="text-4xl mb-3">🟠</div>
+              <h3 className="text-xl font-bold text-orange-700 mb-1">Large</h3>
+              <p className="text-sm text-orange-600 font-semibold mb-3">
+                10 – 30 kg
+              </p>
+              <div className="bg-orange-100 rounded-xl p-3 mb-3 text-sm text-gray-600">
+                <p className="font-semibold">Oversized items</p>
+                <p className="text-xs mt-1">Max: 120×80×80 cm</p>
+              </div>
+              <p className="text-xs text-gray-500 mb-3">
+                🖥️ Furniture, appliances, large machinery parts, cargo
+              </p>
+              <div className="bg-orange-600 text-white rounded-lg px-3 py-1.5 text-sm font-bold">
+                ₹800 – ₹3,000
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

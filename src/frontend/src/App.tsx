@@ -6,17 +6,24 @@ import AIAssistant from "./pages/AIAssistant";
 import About from "./pages/About";
 import Admin from "./pages/Admin";
 import Booking from "./pages/Booking";
+import BookingHistory from "./pages/BookingHistory";
+import BranchLocator from "./pages/BranchLocator";
+import BulkBooking from "./pages/BulkBooking";
 import Contact from "./pages/Contact";
 import DRS from "./pages/DRS";
+import FAQ from "./pages/FAQ";
 import FastService from "./pages/FastService";
 import Home from "./pages/Home";
+import Insurance from "./pages/Insurance";
 import MyShipments from "./pages/MyShipments";
+import Notifications from "./pages/Notifications";
+import Offers from "./pages/Offers";
+import PickupScheduler from "./pages/PickupScheduler";
 import Pricing from "./pages/Pricing";
+import Reviews from "./pages/Reviews";
 import Tracking from "./pages/Tracking";
 
-const rootRoute = createRootRoute({
-  component: Layout,
-});
+const rootRoute = createRootRoute({ component: Layout });
 
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -73,6 +80,51 @@ const drsRoute = createRoute({
   path: "/drs",
   component: DRS,
 });
+const offersRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/offers",
+  component: Offers,
+});
+const bookingHistoryRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/booking-history",
+  component: BookingHistory,
+});
+const bulkBookingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/bulk-booking",
+  component: BulkBooking,
+});
+const insuranceRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/insurance",
+  component: Insurance,
+});
+const pickupRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/pickup",
+  component: PickupScheduler,
+});
+const notificationsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/notifications",
+  component: Notifications,
+});
+const reviewsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/reviews",
+  component: Reviews,
+});
+const faqRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/faq",
+  component: FAQ,
+});
+const locatorRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/locator",
+  component: BranchLocator,
+});
 
 const routeTree = rootRoute.addChildren([
   homeRoute,
@@ -86,6 +138,15 @@ const routeTree = rootRoute.addChildren([
   aiAssistantRoute,
   fastServiceRoute,
   drsRoute,
+  offersRoute,
+  bookingHistoryRoute,
+  bulkBookingRoute,
+  insuranceRoute,
+  pickupRoute,
+  notificationsRoute,
+  reviewsRoute,
+  faqRoute,
+  locatorRoute,
 ]);
 
 const router = createRouter({ routeTree });

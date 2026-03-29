@@ -16,6 +16,17 @@ const navLinks = [
   { to: "/ai-assistant", label: "🤖 AI", color: "bg-pink-600" },
   { to: "/about", label: "About", color: "bg-indigo-600" },
   { to: "/contact", label: "Contact", color: "bg-red-600" },
+  { to: "/drs", label: "📋 DRS", color: "bg-rose-600" },
+  { to: "/admin", label: "🔐 Admin", color: "bg-gray-700" },
+  { to: "/offers", label: "🎁 Offers", color: "bg-emerald-600" },
+  { to: "/booking-history", label: "📜 History", color: "bg-amber-600" },
+  { to: "/bulk-booking", label: "📦 Bulk", color: "bg-violet-600" },
+  { to: "/insurance", label: "🛡️ Insurance", color: "bg-cyan-600" },
+  { to: "/pickup", label: "🗓️ Pickup", color: "bg-lime-600" },
+  { to: "/notifications", label: "🔔 Alerts", color: "bg-sky-600" },
+  { to: "/reviews", label: "⭐ Reviews", color: "bg-yellow-600" },
+  { to: "/faq", label: "❓ FAQ", color: "bg-fuchsia-600" },
+  { to: "/locator", label: "📍 Locator", color: "bg-orange-700" },
 ];
 
 const marqueeKeys = ["a", "b", "c"];
@@ -63,13 +74,13 @@ export default function Layout() {
             {/* Logo */}
             <Link
               to="/"
-              className="flex items-center gap-2 font-display font-bold text-xl text-white"
+              className="flex items-center gap-2 font-display font-bold text-xl text-white shrink-0"
               data-ocid="nav.link"
             >
               <div className="w-8 h-8 rounded-md gradient-saffron flex items-center justify-center">
                 <Truck className="w-4 h-4 text-white" />
               </div>
-              <span>
+              <span className="hidden md:inline">
                 Mokariya <span className="text-orange-400">Courier</span>{" "}
                 Service
                 <span className="hidden lg:inline text-xs font-normal text-gray-400 ml-1">
@@ -78,16 +89,16 @@ export default function Layout() {
               </span>
             </Link>
 
-            {/* Desktop Nav */}
+            {/* Desktop Nav — scrollable */}
             <nav
-              className="hidden lg:flex items-center gap-1.5"
+              className="hidden lg:flex items-center gap-1 overflow-x-auto max-w-[65vw] scrollbar-none"
               aria-label="Main navigation"
             >
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all ${
+                  className={`text-xs font-semibold px-2.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
                     location.pathname === link.to
                       ? `${link.color} text-white shadow-md`
                       : "text-gray-300 hover:text-white hover:bg-white/10"
@@ -100,7 +111,7 @@ export default function Layout() {
             </nav>
 
             {/* Auth + CTA */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
               {identity ? (
                 <Button
                   variant="ghost"
@@ -159,12 +170,12 @@ export default function Layout() {
                 exit={{ opacity: 0, height: 0 }}
                 className="lg:hidden bg-[#0A0A0A] border-t border-orange-900/30 overflow-hidden"
               >
-                <nav className="container mx-auto px-4 py-4 flex flex-col gap-2">
+                <nav className="container mx-auto px-4 py-4 grid grid-cols-2 gap-2">
                   {navLinks.map((link) => (
                     <Link
                       key={link.to}
                       to={link.to}
-                      className={`text-sm font-semibold px-4 py-2 rounded-full transition-all ${
+                      className={`text-sm font-semibold px-4 py-2 rounded-full transition-all text-center ${
                         location.pathname === link.to
                           ? `${link.color} text-white shadow-md`
                           : "text-gray-300 hover:text-white hover:bg-white/10"
@@ -175,7 +186,7 @@ export default function Layout() {
                       {link.label}
                     </Link>
                   ))}
-                  <div className="flex items-center gap-3 pt-2 border-t border-orange-900/30">
+                  <div className="col-span-2 flex items-center gap-3 pt-2 border-t border-orange-900/30">
                     {identity ? (
                       <Button
                         variant="outline"
@@ -282,6 +293,14 @@ export default function Layout() {
                     Pricing Calculator
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to="/offers"
+                    className="hover:text-emerald-400 transition-colors"
+                  >
+                    🎁 Special Offers
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -323,6 +342,14 @@ export default function Layout() {
                     My Shipments
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to="/booking-history"
+                    className="hover:text-amber-400 transition-colors"
+                  >
+                    📜 Booking History
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -334,7 +361,7 @@ export default function Layout() {
               <ul className="space-y-2 text-sm text-gray-400">
                 <li className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-orange-400" />{" "}
-                  +91-98765-43210
+                  +91-98112-72404
                 </li>
                 <li>support@mokariyacourier.in</li>
                 <li>123 Logistics Way</li>

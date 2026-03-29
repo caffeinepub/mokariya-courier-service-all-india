@@ -14,7 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const services = [
   {
@@ -100,6 +100,79 @@ const heroPills = [
   { label: "📦 500+ Cities", color: "bg-purple-600" },
   { label: "⭐ Trusted Service", color: "bg-green-600" },
 ];
+
+function CountUpCard({
+  stat,
+  index,
+}: {
+  stat: {
+    target: number;
+    label: string;
+    suffix: string;
+    prefix: string;
+    emoji: string;
+    color: string;
+  };
+  index: number;
+}) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          const duration = 2000;
+          const steps = 60;
+          const increment = stat.target / steps;
+          let current = 0;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= stat.target) {
+              setCount(stat.target);
+              clearInterval(timer);
+            } else {
+              setCount(Math.floor(current));
+            }
+          }, duration / steps);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [stat.target]);
+
+  const display =
+    stat.target < 1000
+      ? count.toFixed(stat.target % 1 !== 0 ? 1 : 0)
+      : count.toLocaleString("en-IN");
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, scale: 0.8 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      className="rounded-2xl bg-white/10 backdrop-blur p-5 text-center border border-white/10"
+    >
+      <div className="text-3xl mb-2">{stat.emoji}</div>
+      <div
+        className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}
+      >
+        {stat.prefix}
+        {display}
+        {stat.suffix}
+      </div>
+      <div className="text-xs text-purple-200 mt-1 font-semibold">
+        {stat.label}
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Home() {
   const [trackInput, setTrackInput] = useState("");
@@ -272,8 +345,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Rainbow divider */}
-      <div className="gradient-rainbow h-1 w-full opacity-60" />
+      {/* Animated Count-Up Stats */}
+      <section className="py-10 bg-gradient-to-r from-violet-900 via-purple-900 to-indigo-900">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-6">
+            <span className="text-sm font-bold text-purple-300 uppercase tracking-widest">
+              Our Achievements
+            </span>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              {
+                target: 500000,
+                label: "Shipments Delivered",
+                suffix: "+",
+                prefix: "",
+                emoji: "📦",
+                color: "from-orange-400 to-amber-400",
+              },
+              {
+                target: 500,
+                label: "Cities Covered",
+                suffix: "+",
+                prefix: "",
+                emoji: "🏙️",
+                color: "from-blue-400 to-cyan-400",
+              },
+              {
+                target: 50000,
+                label: "Happy Customers",
+                suffix: "+",
+                prefix: "",
+                emoji: "😊",
+                color: "from-pink-400 to-rose-400",
+              },
+              {
+                target: 99.8,
+                label: "On-Time Delivery",
+                suffix: "%",
+                prefix: "",
+                emoji: "⏱️",
+                color: "from-green-400 to-teal-400",
+              },
+            ].map((stat, i) => (
+              <CountUpCard key={stat.label} stat={stat} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* second rainbow divider */}
 
       {/* Why Us */}
       <section className="py-16 indian-pattern bg-white">
