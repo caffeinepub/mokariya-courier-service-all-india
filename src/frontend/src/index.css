@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 0.72 0.21 47.6;
+    --primary-foreground: 1 0 0;
+
+    --background: 0.98 0.008 80;
+    --foreground: 0.12 0.02 260;
+
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.02 260;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.02 260;
+
+    --secondary: 0.94 0.005 80;
+    --secondary-foreground: 0.12 0.02 260;
+
+    --muted: 0.93 0.005 80;
+    --muted-foreground: 0.5 0.018 260;
+
+    --accent: 0.96 0.02 47.6;
+    --accent-foreground: 0.703 0.191 47.6;
+
+    --destructive: 0.577 0.245 27.3;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.89 0.01 80;
+    --input: 0.89 0.01 80;
+    --ring: 0.72 0.21 47.6;
+
+    --radius: 0.6rem;
+
+    --chart-1: 0.72 0.21 47.6;
+    --chart-2: 0.55 0.18 290;
+    --chart-3: 0.5 0.18 220;
+    --chart-4: 0.55 0.18 150;
+    --chart-5: 0.65 0.18 340;
+
+    --sidebar: 0.12 0 0;
+    --sidebar-foreground: 0.95 0.005 80;
+    --sidebar-primary: 0.72 0.21 47.6;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.2 0.01 0;
+    --sidebar-accent-foreground: 0.95 0.005 80;
+    --sidebar-border: 0.25 0.01 0;
+    --sidebar-ring: 0.72 0.21 47.6;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.33%);
+  }
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 18s linear infinite;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(10, 10, 10, 0.85) 0%,
+      rgba(10, 10, 10, 0.6) 60%,
+      rgba(249, 115, 22, 0.15) 100%
+    );
+  }
+
+  .hero-saffron {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0800 60%, #f97316 100%);
+  }
+
+  .india-flag-bar {
+    height: 5px;
+    background: linear-gradient(
+      to right,
+      #ff6b00 33.3%,
+      #ffffff 33.3% 66.6%,
+      #138808 66.6%
+    );
+  }
+
+  .gradient-saffron {
+    background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffb300 100%);
+  }
+
+  .gradient-india {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0500 40%, #ff6b00 100%);
+  }
+
+  .gradient-rainbow {
+    background: linear-gradient(
+      135deg,
+      #ff6b00 0%,
+      #9333ea 25%,
+      #0284c7 50%,
+      #16a34a 75%,
+      #ffb300 100%
+    );
+  }
+
+  .tab-gradient-orange {
+    background: linear-gradient(135deg, #ff6b00, #ff8c00);
+    color: white;
+  }
+  .tab-gradient-purple {
+    background: linear-gradient(135deg, #9333ea, #7c3aed);
+    color: white;
+  }
+  .tab-gradient-blue {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+  }
+  .tab-gradient-green {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+  }
+  .tab-gradient-pink {
+    background: linear-gradient(135deg, #ec4899, #db2777);
+    color: white;
+  }
+  .tab-gradient-teal {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+  }
+
+  .indian-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF6B00' fill-opacity='0.08'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  .indian-border {
+    border-image: linear-gradient(90deg, #ff6b00, #ffd700, #ff6b00) 1;
+  }
+}
